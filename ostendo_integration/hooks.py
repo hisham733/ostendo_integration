@@ -242,3 +242,29 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+# ---------------------------------------------------------------------------
+# Ostendo Integration wiring
+# ---------------------------------------------------------------------------
+
+required_apps = ["erpnext"]
+
+after_install = "ostendo_integration.install.after_install"
+after_migrate = "ostendo_integration.install.after_migrate"
+
+scheduler_events = {
+	"hourly": [
+		"ostendo_integration.services.item_sync.run_scheduled_sync",
+	],
+}
+
+# Show the integration workspace on the Apps screen.
+add_to_apps_screen = [
+	{
+		"name": "ostendo_integration",
+		"logo": "/assets/ostendo_integration/images/ostendo.svg",
+		"title": "Ostendo Integration",
+		"route": "/app/ostendo-integration",
+		"has_permission": "ostendo_integration.api.permissions.can_sync",
+	}
+]

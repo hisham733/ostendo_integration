@@ -1,0 +1,237 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": null,
+ "creation": "2026-12-10 20:25:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "connection_section",
+  "api_base_url",
+  "api_key",
+  "configuration_id",
+  "request_timeout",
+  "items_endpoint",
+  "filters_section",
+  "item_scope",
+  "category_filters",
+  "defaults_section",
+  "default_company",
+  "default_item_group",
+  "default_stock_uom",
+  "validate_barcode",
+  "sync_section",
+  "sync_enabled",
+  "sync_frequency",
+  "inactive_item_policy",
+  "status_section",
+  "last_sync_datetime",
+  "last_sync_status",
+  "last_sync_message",
+  "mapping_section",
+  "mappings"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "connection_section",
+   "fieldtype": "Section Break",
+   "label": "Connection"
+  },
+  {
+   "default": "http://ostendo-simulator:8100",
+   "description": "Base URL of the local Ostendo simulator. From an ERPNext Docker container use the simulator service name, not 127.0.0.1.",
+   "fieldname": "api_base_url",
+   "fieldtype": "Data",
+   "label": "API Base URL",
+   "reqd": 1
+  },
+  {
+   "description": "Stored encrypted by Frappe. It is never returned by the API or written to logs.",
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "description": "Simulator configuration id: 0 Development, 1 Training, 2 Demo, 3 Real Export Sample.",
+   "fieldname": "configuration_id",
+   "fieldtype": "Int",
+   "label": "Configuration ID",
+   "non_negative": 1
+  },
+  {
+   "default": "10",
+   "description": "HTTP timeout in seconds (1-120).",
+   "fieldname": "request_timeout",
+   "fieldtype": "Int",
+   "label": "Request Timeout (seconds)"
+  },
+  {
+   "default": "/api/items",
+   "fieldname": "items_endpoint",
+   "fieldtype": "Data",
+   "label": "Items Endpoint"
+  },
+  {
+   "fieldname": "filters_section",
+   "fieldtype": "Section Break",
+   "label": "Fetch Filters"
+  },
+  {
+   "default": "All Items",
+   "description": "All Items fetches every item. Updated Since Last Sync uses SYSDATEMODIFIED and the Last Sync Datetime below.",
+   "fieldname": "item_scope",
+   "fieldtype": "Select",
+   "label": "Item Fetch Scope",
+   "options": "All Items\nUpdated Since Last Sync"
+  },
+  {
+   "description": "Optional. Leave empty for every category. Use Fetch Categories, then tick Use on the categories to include.",
+   "fieldname": "category_filters",
+   "fieldtype": "Table",
+   "label": "Category Filters",
+   "options": "Ostendo Category Filter"
+  },
+  {
+   "fieldname": "defaults_section",
+   "fieldtype": "Section Break",
+   "label": "Item Defaults"
+  },
+  {
+   "fieldname": "default_company",
+   "fieldtype": "Link",
+   "label": "Default Company",
+   "options": "Company"
+  },
+  {
+   "default": "Products",
+   "fieldname": "default_item_group",
+   "fieldtype": "Link",
+   "label": "Default Item Group",
+   "options": "Item Group"
+  },
+  {
+   "default": "Nos",
+   "fieldname": "default_stock_uom",
+   "fieldtype": "Link",
+   "label": "Default Stock UOM",
+   "options": "UOM"
+  },
+  {
+   "default": "1",
+   "description": "Allow 8-14 digit barcodes only (EAN/ITF style).",
+   "fieldname": "validate_barcode",
+   "fieldtype": "Check",
+   "label": "Validate Barcode Format"
+  },
+  {
+   "fieldname": "sync_section",
+   "fieldtype": "Section Break",
+   "label": "Synchronization"
+  },
+  {
+   "default": "0",
+   "description": "Allow the Frappe scheduler to run synchronization.",
+   "fieldname": "sync_enabled",
+   "fieldtype": "Check",
+   "label": "Scheduler Sync Enabled"
+  },
+  {
+   "default": "Daily",
+   "fieldname": "sync_frequency",
+   "fieldtype": "Select",
+   "label": "Sync Frequency",
+   "options": "Hourly\nDaily\nWeekly"
+  },
+  {
+   "default": "Skip",
+   "description": "Default is to skip inactive Ostendo items. Disable makes ERPNext Items disabled after review.",
+   "fieldname": "inactive_item_policy",
+   "fieldtype": "Select",
+   "label": "Inactive Item Policy",
+   "options": "Skip\nDisable"
+  },
+  {
+   "fieldname": "status_section",
+   "fieldtype": "Section Break",
+   "label": "Last Sync Status"
+  },
+  {
+   "fieldname": "last_sync_datetime",
+   "fieldtype": "Datetime",
+   "label": "Last Sync Datetime",
+   "read_only": 1,
+   "description": "Watermark for Updated Since Last Sync. Advances only after a fully successful sync."
+  },
+  {
+   "fieldname": "last_sync_status",
+   "fieldtype": "Data",
+   "label": "Last Sync Status",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_sync_message",
+   "fieldtype": "Small Text",
+   "label": "Last Sync Message",
+   "read_only": 1
+  },
+  {
+   "fieldname": "mapping_section",
+   "fieldtype": "Section Break",
+   "label": "Field Mappings"
+  },
+  {
+   "fieldname": "mappings",
+   "fieldtype": "Table",
+   "label": "Field Mappings",
+   "options": "Ostendo Item Mapping"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-12-12 10:31:00.000000",
+ "modified_by": "Administrator",
+ "module": "Ostendo Integration",
+ "name": "Ostendo Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 0,
+   "email": 1,
+   "export": 0,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Ostendo Integration Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
